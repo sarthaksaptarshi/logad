@@ -39,9 +39,9 @@
 
 % ---- HDFS (3M-line subset; 39 templates) ----
 \newcommand{\HdfsFpF}{96.81}  \newcommand{\HdfsFpP}{95.55}  \newcommand{\HdfsFpR}{98.10}
-\newcommand{\HdfsFpLo}{2.769} \newcommand{\HdfsFpHi}{5.61}  \newcommand{\HdfsFpTp}{17018} \newcommand{\HdfsFpRam}{1191}
+\newcommand{\HdfsFpLo}{2.769} \newcommand{\HdfsFpHi}{5.610}  \newcommand{\HdfsFpTp}{17018} \newcommand{\HdfsFpRam}{1191}
 \newcommand{\HdfsMxF}{96.81}  \newcommand{\HdfsMxP}{95.55}  \newcommand{\HdfsMxR}{98.10}
-\newcommand{\HdfsMxLo}{9.667} \newcommand{\HdfsMxHi}{13.33} \newcommand{\HdfsMxTp}{5100}  \newcommand{\HdfsMxRam}{1191}
+\newcommand{\HdfsMxLo}{9.667} \newcommand{\HdfsMxHi}{13.330} \newcommand{\HdfsMxTp}{5100}  \newcommand{\HdfsMxRam}{1191}
 \newcommand{\HdfsInF}{96.81}  \newcommand{\HdfsInP}{95.55}  \newcommand{\HdfsInR}{98.10}
 \newcommand{\HdfsInLo}{3.917} \newcommand{\HdfsInHi}{5.873} \newcommand{\HdfsInTp}{12438} \newcommand{\HdfsInRam}{2446}
 
@@ -49,15 +49,15 @@
 \newcommand{\BglFpF}{98.73}  \newcommand{\BglFpP}{98.17}  \newcommand{\BglFpR}{99.30}
 \newcommand{\BglFpLo}{2.823} \newcommand{\BglFpHi}{4.688} \newcommand{\BglFpTp}{17208} \newcommand{\BglFpRam}{1193}
 \newcommand{\BglMxF}{98.73}  \newcommand{\BglMxP}{98.17}  \newcommand{\BglMxR}{99.30}
-\newcommand{\BglMxLo}{10.07} \newcommand{\BglMxHi}{14.04} \newcommand{\BglMxTp}{4867}  \newcommand{\BglMxRam}{1193}
+\newcommand{\BglMxLo}{10.070} \newcommand{\BglMxHi}{14.040} \newcommand{\BglMxTp}{4867}  \newcommand{\BglMxRam}{1193}
 \newcommand{\BglInF}{98.71}  \newcommand{\BglInP}{98.14}  \newcommand{\BglInR}{99.30}
 \newcommand{\BglInLo}{3.454} \newcommand{\BglInHi}{5.466} \newcommand{\BglInTp}{13962} \newcommand{\BglInRam}{2395}
 
 % ---- Thunderbird (2M-line subset; 5362 templates) ----
 \newcommand{\TbirdFpF}{98.91}  \newcommand{\TbirdFpP}{98.33}  \newcommand{\TbirdFpR}{99.49}
-\newcommand{\TbirdFpLo}{2.710} \newcommand{\TbirdFpHi}{4.84}  \newcommand{\TbirdFpTp}{17616} \newcommand{\TbirdFpRam}{1181}
+\newcommand{\TbirdFpLo}{2.710} \newcommand{\TbirdFpHi}{4.840}  \newcommand{\TbirdFpTp}{17616} \newcommand{\TbirdFpRam}{1181}
 \newcommand{\TbirdMxF}{98.91}  \newcommand{\TbirdMxP}{98.33}  \newcommand{\TbirdMxR}{99.49}
-\newcommand{\TbirdMxLo}{9.90}  \newcommand{\TbirdMxHi}{13.20} \newcommand{\TbirdMxTp}{4975}  \newcommand{\TbirdMxRam}{1181}
+\newcommand{\TbirdMxLo}{9.900}  \newcommand{\TbirdMxHi}{13.200} \newcommand{\TbirdMxTp}{4975}  \newcommand{\TbirdMxRam}{1181}
 \newcommand{\TbirdInF}{98.99}  \newcommand{\TbirdInP}{98.34}  \newcommand{\TbirdInR}{99.66}
 \newcommand{\TbirdInLo}{3.738} \newcommand{\TbirdInHi}{5.807} \newcommand{\TbirdInTp}{12985} \newcommand{\TbirdInRam}{2421}
 
@@ -68,6 +68,14 @@
 \newcommand{\BglQtLo}{3.483}  \newcommand{\BglQtHi}{5.460}  \newcommand{\BglQtTp}{13883} \newcommand{\BglQtRam}{2395}
 \newcommand{\TbirdQtF}{99.00} \newcommand{\TbirdQtP}{98.18} \newcommand{\TbirdQtR}{99.83}
 \newcommand{\TbirdQtLo}{3.636}\newcommand{\TbirdQtHi}{5.182}\newcommand{\TbirdQtTp}{13345}\newcommand{\TbirdQtRam}{2421}
+
+% ---- INT8 dynamic PTQ on PyTorch (isolates ONNX-runtime overhead) ----
+\newcommand{\HdfsIdF}{96.81}  \newcommand{\HdfsIdP}{95.55}  \newcommand{\HdfsIdR}{98.10}
+\newcommand{\HdfsIdLo}{3.550}  \newcommand{\HdfsIdHi}{6.745} \newcommand{\HdfsIdTp}{13019} \newcommand{\HdfsIdRam}{1238}
+\newcommand{\BglIdF}{98.71}   \newcommand{\BglIdP}{98.14}   \newcommand{\BglIdR}{99.30}
+\newcommand{\BglIdLo}{3.543}  \newcommand{\BglIdHi}{6.055}  \newcommand{\BglIdTp}{13603} \newcommand{\BglIdRam}{1223}
+\newcommand{\TbirdIdF}{98.91} \newcommand{\TbirdIdP}{98.33} \newcommand{\TbirdIdR}{99.49}
+\newcommand{\TbirdIdLo}{3.284}\newcommand{\TbirdIdHi}{5.529}\newcommand{\TbirdIdTp}{14593}\newcommand{\TbirdIdRam}{1230}
 
 % ---- Per-dataset model footprint (size scales with template vocabulary) ----
 \newcommand{\HdfsParam}{0.41}  \newcommand{\HdfsSizeFp}{1.65} \newcommand{\HdfsSizeIn}{0.64}
@@ -127,7 +135,7 @@ increasingly outpace the compute and memory budgets of the edge nodes that
 produce them. Transformer-based log anomaly detectors are accurate but are
 usually too large and too slow for on-node, real-time telemetry. We study how
 far a compact Transformer encoder can be compressed before its detection
-quality degrades, by quantizing a 2--4 layer model from FP32 to FP16/BF16
+quality degrades, by quantizing a 3-layer model from FP32 to FP16/BF16
 mixed precision and to INT8 (post-training and quantization-aware) for streaming
 log anomaly detection. An online Drain3 parser and a sliding-window tokenizer feed
 the encoder, which classifies each window. We measure accuracy (F1, precision,
@@ -248,9 +256,9 @@ it is $O(1)$ in work and memory per log line, independent of stream length.
 \begin{algorithmic}[1]
 \REQUIRE log stream $\{x_t\}$; window length $\ell$, stride $s$; quantized model
 $f_q$; threshold $\tau$
-\STATE initialize Drain3 tree $T$; ring buffer $B \gets \emptyset$; $c \gets 0$
+\STATE initialize Drain3 tree $\mathcal{T}$; ring buffer $B \gets \emptyset$; $c \gets 0$
 \FOR{each incoming line $x_t$}
-  \STATE $e_t \gets \textsc{Drain3-Parse}(T, x_t)$ \COMMENT{template id; updates $T$ online}
+  \STATE $e_t \gets \textsc{Drain3-Parse}(\mathcal{T}, x_t)$ \COMMENT{template id $e_t$; updates $\mathcal{T}$ online}
   \STATE append $e_t$ to $B$; drop oldest if $|B| > \ell$; $c \gets c+1$
   \IF{$|B| = \ell$ \AND $c \bmod s = 0$}
     \STATE $z \gets f_q(\textsc{Tokenize}(B))$ \COMMENT{INT8/FP16 encoder forward}
@@ -381,19 +389,30 @@ Thunderbird & 2.0\,M$^{\mathrm{b}}$ & \TbirdTpl & \TbirdWin & \TbirdAno\% \\
 \end{table}
 
 \subsection{Hardware and Software}
-All inference runs on a commodity \textbf{Intel Core i7 x86-64 CPU with 16\,GB
-RAM}, with no GPU at serving time, to reflect an edge/on-node deployment. The
-software stack is PyTorch \cite{pytorch} for FP32 and AMP execution and ONNX
-Runtime \cite{onnxruntime} for INT8 integer kernels; Drain3 \cite{drain3}
-performs online parsing. Latency and throughput are measured single-process with
-a warm cache, excluding one-time model load.
+All inference runs on a GPU-free commodity x86-64 CPU, to reflect an edge/on-node
+deployment without accelerator support. The measurement host is a Kaggle CPU notebook runtime: a 4-core
+\textbf{Intel Xeon at 2.20\,GHz with 32\,GB RAM} on Ubuntu~24.04 LTS, Python~3.13,
+with PyTorch~($\geq$2.2) \cite{pytorch} for FP32, AMP and dynamic-INT8 execution and
+ONNX~Runtime~($\geq$1.17) \cite{onnxruntime} for static-INT8 integer kernels (exact
+versions pinned in the released \texttt{requirements.txt}); Drain3
+\cite{drain3} performs online parsing. We use this GPU-free host as a commodity-CPU
+proxy for edge serving; a true edge node would offer fewer cores and less memory
+(Sec.~\ref{sec:threats}), and absolute integer-kernel throughput further depends on
+AVX-512/VNNI availability, so we report the exact microarchitecture for
+interpretability. Latency and throughput are measured single-process with a warm
+cache, excluding one-time model load; each window is timed individually and we
+report p50 and p99 over the test windows.
 
-\subsection{Hyperparameters}
+\subsection{Hyperparameters and Protocol}
 The encoder uses $\NumLayers$ layers, $d_{\text{model}}=\ModelDim$,
 $\NumHeads$ heads, and FFN width $\FfnDim$; windows use $\ell=\WinLen$,
-$s=\WinStride$ \eqref{eq:window}. Training uses the FP32 configuration; AMP and
-INT8 are derived from the same trained weights. Full hyperparameters are released
-with the code for reproducibility.
+$s=\WinStride$ \eqref{eq:window}. From each corpus's time-ordered prefix we form
+windows and partition them $70/10/20$ into train/validation/test by a fixed random
+permutation (seed $1337$); training uses a class-weighted cross-entropy to counter
+the anomaly imbalance, Adam at $10^{-3}$, and early stopping on validation F1.
+AMP, dynamic INT8 and static INT8 are all derived from the same trained FP32
+weights; QAT fine-tunes those weights for two epochs. Full hyperparameters and the
+exact split are released with the code for reproducibility.
 
 \subsection{Evaluation Metrics}
 We report \emph{accuracy}---binary F1, precision, and recall on the anomaly
@@ -406,38 +425,42 @@ tail behavior, which governs real-time guarantees under bursty log traffic.
 
 \subsection{Accuracy versus Systems Cost}
 Table~\ref{tab:main} reports the full accuracy-systems matrix across the three
-datasets and four precision regimes, and Table~\ref{tab:footprint} reports the
-precision-wise model footprint. All red entries are placeholders to be replaced
-with measured values.
+datasets and five precision/runtime configurations, and
+Table~\ref{tab:footprint} reports the per-dataset model footprint.
 
 \begin{table*}[t]
-\caption{Accuracy and Per-Window Systems Cost Across Datasets and Precisions}
+\caption{Accuracy and Per-Window Encoder-Inference Systems Cost. Runtime in
+parentheses: PT = PyTorch, ORT = ONNX Runtime. Latency/RAM are encoder inference
+only; Drain3 parsing is a separate precision-independent cost (Sec.~\ref{sec:threats}).}
 \label{tab:main}
 \centering
 \footnotesize
-\setlength{\tabcolsep}{5pt}
+\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}llccccccc@{}}
 \toprule
-\textbf{Dataset} & \textbf{Precision} & \textbf{F1 (\%)} & \textbf{Prec. (\%)} & \textbf{Recall (\%)} &
+\textbf{Dataset} & \textbf{Config (runtime)} & \textbf{F1 (\%)} & \textbf{Prec. (\%)} & \textbf{Recall (\%)} &
 \textbf{p50 (ms)} & \textbf{p99 (ms)} & \textbf{Throughput (logs/s)} & \textbf{Peak RAM (MB)} \\
 \midrule
-\multirow{4}{*}{HDFS}
- & FP32           & \HdfsFpF & \HdfsFpP & \HdfsFpR & \HdfsFpLo & \HdfsFpHi & \HdfsFpTp & \HdfsFpRam \\
- & FP16/BF16 AMP  & \HdfsMxF & \HdfsMxP & \HdfsMxR & \HdfsMxLo & \HdfsMxHi & \HdfsMxTp & \HdfsMxRam \\
- & INT8 PTQ       & \HdfsInF & \HdfsInP & \HdfsInR & \HdfsInLo & \HdfsInHi & \HdfsInTp & \HdfsInRam \\
- & INT8 QAT       & \HdfsQtF & \HdfsQtP & \HdfsQtR & \HdfsQtLo & \HdfsQtHi & \HdfsQtTp & \HdfsQtRam \\
+\multirow{5}{*}{HDFS}
+ & FP32 (PT)         & \HdfsFpF & \HdfsFpP & \HdfsFpR & \HdfsFpLo & \HdfsFpHi & \HdfsFpTp & \HdfsFpRam \\
+ & FP16/BF16 (PT)    & \HdfsMxF & \HdfsMxP & \HdfsMxR & \HdfsMxLo & \HdfsMxHi & \HdfsMxTp & \HdfsMxRam \\
+ & INT8 dyn.\ (PT)   & \HdfsIdF & \HdfsIdP & \HdfsIdR & \HdfsIdLo & \HdfsIdHi & \HdfsIdTp & \HdfsIdRam \\
+ & INT8 stat.\ (ORT) & \HdfsInF & \HdfsInP & \HdfsInR & \HdfsInLo & \HdfsInHi & \HdfsInTp & \HdfsInRam \\
+ & INT8 QAT (ORT)    & \HdfsQtF & \HdfsQtP & \HdfsQtR & \HdfsQtLo & \HdfsQtHi & \HdfsQtTp & \HdfsQtRam \\
 \midrule
-\multirow{4}{*}{BGL}
- & FP32           & \BglFpF & \BglFpP & \BglFpR & \BglFpLo & \BglFpHi & \BglFpTp & \BglFpRam \\
- & FP16/BF16 AMP  & \BglMxF & \BglMxP & \BglMxR & \BglMxLo & \BglMxHi & \BglMxTp & \BglMxRam \\
- & INT8 PTQ       & \BglInF & \BglInP & \BglInR & \BglInLo & \BglInHi & \BglInTp & \BglInRam \\
- & INT8 QAT       & \BglQtF & \BglQtP & \BglQtR & \BglQtLo & \BglQtHi & \BglQtTp & \BglQtRam \\
+\multirow{5}{*}{BGL}
+ & FP32 (PT)         & \BglFpF & \BglFpP & \BglFpR & \BglFpLo & \BglFpHi & \BglFpTp & \BglFpRam \\
+ & FP16/BF16 (PT)    & \BglMxF & \BglMxP & \BglMxR & \BglMxLo & \BglMxHi & \BglMxTp & \BglMxRam \\
+ & INT8 dyn.\ (PT)   & \BglIdF & \BglIdP & \BglIdR & \BglIdLo & \BglIdHi & \BglIdTp & \BglIdRam \\
+ & INT8 stat.\ (ORT) & \BglInF & \BglInP & \BglInR & \BglInLo & \BglInHi & \BglInTp & \BglInRam \\
+ & INT8 QAT (ORT)    & \BglQtF & \BglQtP & \BglQtR & \BglQtLo & \BglQtHi & \BglQtTp & \BglQtRam \\
 \midrule
-\multirow{4}{*}{Thunderbird}
- & FP32           & \TbirdFpF & \TbirdFpP & \TbirdFpR & \TbirdFpLo & \TbirdFpHi & \TbirdFpTp & \TbirdFpRam \\
- & FP16/BF16 AMP  & \TbirdMxF & \TbirdMxP & \TbirdMxR & \TbirdMxLo & \TbirdMxHi & \TbirdMxTp & \TbirdMxRam \\
- & INT8 PTQ       & \TbirdInF & \TbirdInP & \TbirdInR & \TbirdInLo & \TbirdInHi & \TbirdInTp & \TbirdInRam \\
- & INT8 QAT       & \TbirdQtF & \TbirdQtP & \TbirdQtR & \TbirdQtLo & \TbirdQtHi & \TbirdQtTp & \TbirdQtRam \\
+\multirow{5}{*}{Thunderbird}
+ & FP32 (PT)         & \TbirdFpF & \TbirdFpP & \TbirdFpR & \TbirdFpLo & \TbirdFpHi & \TbirdFpTp & \TbirdFpRam \\
+ & FP16/BF16 (PT)    & \TbirdMxF & \TbirdMxP & \TbirdMxR & \TbirdMxLo & \TbirdMxHi & \TbirdMxTp & \TbirdMxRam \\
+ & INT8 dyn.\ (PT)   & \TbirdIdF & \TbirdIdP & \TbirdIdR & \TbirdIdLo & \TbirdIdHi & \TbirdIdTp & \TbirdIdRam \\
+ & INT8 stat.\ (ORT) & \TbirdInF & \TbirdInP & \TbirdInR & \TbirdInLo & \TbirdInHi & \TbirdInTp & \TbirdInRam \\
+ & INT8 QAT (ORT)    & \TbirdQtF & \TbirdQtP & \TbirdQtR & \TbirdQtLo & \TbirdQtHi & \TbirdQtTp & \TbirdQtRam \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -477,11 +500,22 @@ on CPU}: it is accuracy-identical to FP32 but its throughput collapses by about
 lack efficient half-precision matmul kernels and autocast adds per-op overhead.
 Second, \textbf{INT8 buys footprint, not speed, at this scale}: its p50 latency is
 slightly \emph{higher} than FP32 (BGL $2.82\to3.45$\,ms) because the model is small
-enough that ONNX~Runtime session overhead outweighs the integer-kernel savings.
-Peak resident memory tells the same cautionary tale---the ONNX INT8 session uses
-more RSS than the PyTorch FP32 path (Table~\ref{tab:main}), whereas PyTorch
-dynamic INT8 stays close to FP32---so a smaller on-disk model does not guarantee a
-smaller runtime memory envelope.
+enough that per-call framework overhead outweighs the integer-kernel savings. To
+separate precision effects from inference-engine overhead we include a PyTorch
+\emph{dynamic} INT8 row (INT8 dyn.) alongside the ONNX static and QAT rows. The
+comparison is telling: PyTorch dynamic INT8 keeps peak RSS within 4\% of the
+PyTorch FP32 baseline (BGL $1193\to1223$\,MB), whereas the ONNX static/QAT sessions
+roughly double it ($\sim$2395\,MB)---so the memory inflation is an attribute of the
+ONNX~Runtime session, \emph{not} of 8-bit quantization itself. A smaller on-disk
+model therefore does not guarantee a smaller runtime memory envelope, and the
+serving engine must be chosen accordingly: PyTorch dynamic INT8 is preferable on
+RAM-constrained nodes, ONNX static where a portable, self-contained graph matters.
+
+The small accuracy \emph{gains} under INT8 on Thunderbird ($98.91\to98.99/99.00$)
+are consistent with quantization acting as mild regularization: clamping and
+rounding activations removes low-magnitude score noise near the fixed decision
+threshold $\tau$, nudging a few borderline windows to the correct side. The effect
+is within run-to-run noise and we do not claim INT8 is intrinsically more accurate.
 
 \begin{figure}[t]
 \centering
@@ -526,6 +560,26 @@ indistinguishable, so its contribution is the clean ``shrink-for-free'' case
 rather than a recovery story. We still recommend reporting anomaly-class recall
 explicitly---not F1 alone---when selecting an INT8 operating point, since it is the
 metric QAT most visibly protects.
+
+\subsection{Threats to Validity}
+\label{sec:threats}
+Several limitations scope these results. \emph{(i) Single-run point estimates.}
+Each configuration is measured once with a fixed seed; we do not report
+cross-seed standard deviations, and the sub-point F1 differences between
+precisions are within plausible run-to-run noise---our claims rest on the large,
+consistent effects (size, throughput, RSS), not on sub-point accuracy gaps.
+\emph{(ii) Cross-framework comparison.} FP32/AMP/dynamic-INT8 run on PyTorch and
+static-INT8/QAT on ONNX~Runtime; the dynamic-INT8 row lets the reader isolate
+quantization from engine overhead, but a full PyTorch-vs-ONNX FP32 matrix is left
+to future work. \emph{(iii) Encoder-only serving metrics.} Table~\ref{tab:main}
+times encoder inference; Drain3 parses every line while the encoder fires every
+$s{=}25$ windows, so end-to-end edge sizing must add the parser's
+(precision-independent) CPU and memory share, which we did not profile separately.
+\emph{(iv) Corpus subsets.} HDFS and Thunderbird use time-ordered prefixes; the
+measured anomaly rates and template counts are those of the prefixes, and
+full-corpus behavior may differ. \emph{(v) Hardware specificity.} CPU integer
+throughput depends on AVX-512/VNNI, so absolute latencies are hardware-specific
+even though the qualitative ordering should hold.
 
 \section{Conclusion and Future Work}
 We characterized the accuracy-versus-systems trade-off of a compact streaming
