@@ -1,0 +1,548 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% Template version as of 6/27/2024 (IEEE conference)
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% =====================================================================
+%  FILL-IN DATA MACROS
+%  -------------------------------------------------------------------
+%  Every experimental number in this paper is defined ONCE below and
+%  referenced everywhere via a macro. Replace each \tbd{...} with your
+%  measured value. Any value you leave as \tbd{...} renders in RED in
+%  the compiled PDF, so nothing fake is ever presented.
+%
+%  Naming:  \<Dataset><Precision><Metric>
+%    Dataset   : Hdfs | Bgl | Tbird
+%    Precision : Fp (FP32) | Mx (FP16/BF16 AMP) | In (INT8 PTQ)
+%    Metric    : F  (F1, %)        P (Precision, %)    R (Recall, %)
+%                Lo (p50 lat, ms)  Hi (p99 lat, ms)    Tp (logs/s)
+%                Ram (peak RAM, MB)
+% =====================================================================
+\newcommand{\tbd}[1]{\textcolor{red}{\textbf{#1}}}
+
+% ---- HDFS (3M-line subset; 39 templates) ----
+\newcommand{\HdfsFpF}{96.81}  \newcommand{\HdfsFpP}{95.55}  \newcommand{\HdfsFpR}{98.10}
+\newcommand{\HdfsFpLo}{2.769} \newcommand{\HdfsFpHi}{5.61}  \newcommand{\HdfsFpTp}{17018} \newcommand{\HdfsFpRam}{1191}
+\newcommand{\HdfsMxF}{96.81}  \newcommand{\HdfsMxP}{95.55}  \newcommand{\HdfsMxR}{98.10}
+\newcommand{\HdfsMxLo}{9.667} \newcommand{\HdfsMxHi}{13.33} \newcommand{\HdfsMxTp}{5100}  \newcommand{\HdfsMxRam}{1191}
+\newcommand{\HdfsInF}{96.81}  \newcommand{\HdfsInP}{95.55}  \newcommand{\HdfsInR}{98.10}
+\newcommand{\HdfsInLo}{3.917} \newcommand{\HdfsInHi}{5.873} \newcommand{\HdfsInTp}{12438} \newcommand{\HdfsInRam}{2446}
+
+% ---- BGL (977 templates) ----
+\newcommand{\BglFpF}{98.73}  \newcommand{\BglFpP}{98.17}  \newcommand{\BglFpR}{99.30}
+\newcommand{\BglFpLo}{2.823} \newcommand{\BglFpHi}{4.688} \newcommand{\BglFpTp}{17208} \newcommand{\BglFpRam}{1193}
+\newcommand{\BglMxF}{98.73}  \newcommand{\BglMxP}{98.17}  \newcommand{\BglMxR}{99.30}
+\newcommand{\BglMxLo}{10.07} \newcommand{\BglMxHi}{14.04} \newcommand{\BglMxTp}{4867}  \newcommand{\BglMxRam}{1193}
+\newcommand{\BglInF}{98.71}  \newcommand{\BglInP}{98.14}  \newcommand{\BglInR}{99.30}
+\newcommand{\BglInLo}{3.454} \newcommand{\BglInHi}{5.466} \newcommand{\BglInTp}{13962} \newcommand{\BglInRam}{2395}
+
+% ---- Thunderbird (2M-line subset; 5362 templates) ----
+\newcommand{\TbirdFpF}{98.91}  \newcommand{\TbirdFpP}{98.33}  \newcommand{\TbirdFpR}{99.49}
+\newcommand{\TbirdFpLo}{2.710} \newcommand{\TbirdFpHi}{4.84}  \newcommand{\TbirdFpTp}{17616} \newcommand{\TbirdFpRam}{1181}
+\newcommand{\TbirdMxF}{98.91}  \newcommand{\TbirdMxP}{98.33}  \newcommand{\TbirdMxR}{99.49}
+\newcommand{\TbirdMxLo}{9.90}  \newcommand{\TbirdMxHi}{13.20} \newcommand{\TbirdMxTp}{4975}  \newcommand{\TbirdMxRam}{1181}
+\newcommand{\TbirdInF}{98.99}  \newcommand{\TbirdInP}{98.34}  \newcommand{\TbirdInR}{99.66}
+\newcommand{\TbirdInLo}{3.738} \newcommand{\TbirdInHi}{5.807} \newcommand{\TbirdInTp}{12985} \newcommand{\TbirdInRam}{2421}
+
+% ---- INT8 QAT (quantization-aware training) variant ----
+\newcommand{\HdfsQtF}{96.81}  \newcommand{\HdfsQtP}{95.55}  \newcommand{\HdfsQtR}{98.10}
+\newcommand{\HdfsQtLo}{4.553} \newcommand{\HdfsQtHi}{9.055} \newcommand{\HdfsQtTp}{10359} \newcommand{\HdfsQtRam}{2446}
+\newcommand{\BglQtF}{98.69}   \newcommand{\BglQtP}{97.69}   \newcommand{\BglQtR}{99.72}
+\newcommand{\BglQtLo}{3.483}  \newcommand{\BglQtHi}{5.460}  \newcommand{\BglQtTp}{13883} \newcommand{\BglQtRam}{2395}
+\newcommand{\TbirdQtF}{99.00} \newcommand{\TbirdQtP}{98.18} \newcommand{\TbirdQtR}{99.83}
+\newcommand{\TbirdQtLo}{3.636}\newcommand{\TbirdQtHi}{5.182}\newcommand{\TbirdQtTp}{13345}\newcommand{\TbirdQtRam}{2421}
+
+% ---- Per-dataset model footprint (size scales with template vocabulary) ----
+\newcommand{\HdfsParam}{0.41}  \newcommand{\HdfsSizeFp}{1.65} \newcommand{\HdfsSizeIn}{0.64}
+\newcommand{\BglParam}{0.53}   \newcommand{\BglSizeFp}{2.13}  \newcommand{\BglSizeIn}{0.76}
+\newcommand{\TbirdParam}{1.09} \newcommand{\TbirdSizeFp}{4.38} \newcommand{\TbirdSizeIn}{1.32}
+
+% ---- Pipeline-dependent dataset statistics (this Drain3 split) ----
+\newcommand{\HdfsTpl}{39}   \newcommand{\HdfsWin}{142{,}464} \newcommand{\HdfsAno}{4.34}
+\newcommand{\BglTpl}{977}   \newcommand{\BglWin}{189{,}917}  \newcommand{\BglAno}{9.27}
+\newcommand{\TbirdTpl}{5362}\newcommand{\TbirdWin}{79{,}999} \newcommand{\TbirdAno}{3.94}
+
+% ---- Headline numbers used in Abstract / narrative ----
+\newcommand{\HeadMemCut}{2.6--3.3}   % INT8 on-disk model-size reduction (x)
+\newcommand{\HeadFoneDelta}{0.3}     % max absolute F1 change at INT8 (pp)
+\newcommand{\HeadAmpSlow}{3.4}       % CPU throughput loss under AMP (x)
+
+% ---- Hyperparameters ----
+\newcommand{\NumLayers}{3}
+\newcommand{\ModelDim}{128}
+\newcommand{\NumHeads}{4}
+\newcommand{\FfnDim}{256}
+\newcommand{\WinLen}{50}
+\newcommand{\WinStride}{25}
+% =====================================================================
+
+\begin{document}
+
+\title{Low-Precision Small Transformers for Real-Time Streaming Log Anomaly Detection on Edge Devices}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Given Name Surname}
+\IEEEauthorblockA{\textit{dept. name of organization} \\
+\textit{name of organization}\\
+City, Country \\
+email@domain}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Given Name Surname}
+\IEEEauthorblockA{\textit{dept. name of organization} \\
+\textit{name of organization}\\
+City, Country \\
+email@domain}
+\and
+\IEEEauthorblockN{3\textsuperscript{rd} Given Name Surname}
+\IEEEauthorblockA{\textit{dept. name of organization} \\
+\textit{name of organization}\\
+City, Country \\
+email@domain}
+}
+
+\maketitle
+
+\begin{abstract}
+System and high-performance-computing infrastructure emit log volumes that
+increasingly outpace the compute and memory budgets of the edge nodes that
+produce them. Transformer-based log anomaly detectors are accurate but are
+usually too large and too slow for on-node, real-time telemetry. We study how
+far a compact Transformer encoder can be compressed before its detection
+quality degrades, by quantizing a 2--4 layer model from FP32 to FP16/BF16
+mixed precision and to INT8 (post-training and quantization-aware) for streaming
+log anomaly detection. An online Drain3 parser and a sliding-window tokenizer feed
+the encoder, which classifies each window. We measure accuracy (F1, precision,
+recall) against systems cost (p50/p99 latency, throughput, peak memory, model
+size) on three public Loghub corpora (HDFS, BGL, Thunderbird) on a commodity
+x86-64 CPU. Quantization is essentially accuracy-neutral: INT8 shrinks the model
+\HeadMemCut$\times$ with an F1 change under \HeadFoneDelta\,points (QAT even
+improving anomaly recall), whereas FP16/BF16 mixed precision cuts CPU throughput
+by about \HeadAmpSlow$\times$ and offers no benefit at this scale. We find the
+INT8 latency gain is negligible for such small models---the win is footprint, not
+speed---and distill these results into a concrete deployment guideline for edge
+performance engineers.
+\end{abstract}
+
+\begin{IEEEkeywords}
+log anomaly detection, quantization, mixed precision, edge inference,
+Transformers, streaming analytics, AIOps
+\end{IEEEkeywords}
+
+\section{Introduction}
+Modern distributed systems, HPC clusters, and edge fleets record logs
+continuously, and the rate and breadth of this telemetry grow with every added
+node, service, and accelerator. Logs remain the most general-purpose signal for
+diagnosing failures, yet shipping the full stream to a central analytics tier is
+increasingly impractical: backhaul bandwidth is limited, centralization adds
+latency that defeats real-time detection, and privacy or air-gap constraints
+often forbid it. Detecting anomalies \emph{where the logs are produced} is
+therefore attractive, but edge and on-node environments are exactly where
+compute, memory, and power are scarcest---the ``memory wall'' and ``power wall''
+bite hardest here.
+
+Recent log anomaly detectors increasingly rely on deep sequence models, and
+Transformer- and BERT-style analyzers such as LogBERT report strong accuracy
+\cite{logbert,neurallog}. These gains come at a cost: large parameter counts,
+FP32 inference, and memory footprints that assume a server-class GPU. Deploying
+such models verbatim on an edge CPU is infeasible for sustained,
+line-rate ingestion. At the same time, a large body of work shows that
+low- and mixed-precision arithmetic---FP16/BF16 training and inference and INT8
+post-training quantization (PTQ)---can shrink and accelerate neural networks
+with modest accuracy loss \cite{mixedprecision,quant_jacob,quant_survey}. What is
+missing for the log domain is a precise, reproducible account of the
+\emph{accuracy-versus-systems} trade-off when these techniques are applied to a
+small streaming log model on commodity edge hardware.
+
+This paper fills that gap. We build an end-to-end streaming pipeline---online
+Drain3 parsing \cite{drain,drain3}, sliding-window tokenization, and a compact
+Transformer encoder \cite{transformer}---and evaluate it under three precision
+regimes (FP32, FP16/BF16 AMP, INT8 PTQ) on three Loghub corpora
+\cite{loghub}. Our contributions are:
+\begin{itemize}
+  \item A \textbf{reproducible low-precision streaming pipeline} for log anomaly
+  detection that performs online parsing, windowing, and quantized Transformer
+  inference end-to-end on a commodity x86-64 CPU, with no GPU at serving time.
+  \item A \textbf{joint accuracy-systems characterization} across FP32,
+  mixed precision, and INT8 on HDFS, BGL, and Thunderbird, reporting F1,
+  precision, and recall alongside p50/p99 per-window latency, throughput,
+  peak memory, and model size.
+  \item A \textbf{deployment analysis} showing that on a CPU target quantization
+  is accuracy-neutral (INT8 shrinks the model 2.6--3.3$\times$, QAT improves
+  recall) while mixed precision hurts throughput and INT8's gain is footprint
+  rather than latency---yielding an actionable guideline for edge telemetry
+  engineers.
+\end{itemize}
+
+\section{Background and Related Work}
+
+\subsection{Log Parsing and Loghub Benchmarks}
+Raw logs are semi-structured: a constant template interleaved with variable
+parameters. Parsing recovers the template (event type) from each line. Drain
+\cite{drain} is a widely used online parser that organizes templates in a
+fixed-depth parse tree, enabling single-pass, streaming operation without a
+pre-built template set; Drain3 \cite{drain3} is a maintained implementation with
+persistence and masking suitable for production streams. Loghub \cite{loghub}
+provides a large, standardized collection of labeled system-log datasets; we use
+HDFS, BGL, and Thunderbird, which are standard in the anomaly-detection
+literature and ship with ground-truth labels.
+
+\subsection{Deep Log Anomaly Detection}
+DeepLog \cite{deeplog} framed anomaly detection as next-template prediction with
+an LSTM, flagging low-probability continuations. LogAnomaly \cite{loganomaly}
+added quantitative and semantic signals, and LogRobust \cite{logrobust}
+addressed instability in evolving logs. Transformer-based approaches followed:
+LogBERT \cite{logbert} learns normal-log patterns via masked prediction, and
+NeuralLog \cite{neurallog} removes explicit parsing in favor of subword
+embeddings. These models prioritize accuracy and are typically evaluated on
+server GPUs; their size and FP32 cost make on-edge, real-time serving difficult.
+A recent benchmark study \cite{logsurvey} documents the accuracy landscape but
+not the systems cost of deployment, which is our focus.
+
+\subsection{Low- and Mixed-Precision Inference}
+Mixed-precision training and inference keep most tensors in FP16 or BF16 while
+preserving a few operations in FP32 for numerical stability
+\cite{mixedprecision,bfloat16}. Integer quantization maps weights and
+activations to INT8, replacing floating-point matmuls with integer kernels;
+Jacob \emph{et al.} \cite{quant_jacob} formalized integer-arithmetic-only
+inference, and surveys \cite{quant_survey} catalog PTQ and quantization-aware
+training (QAT). Toolchains such as PyTorch \cite{pytorch} and ONNX Runtime
+\cite{onnxruntime} provide dynamic and static PTQ for CPU targets. Distillation
+is complementary \cite{distilbert}. Prior quantization studies center on vision
+and large language models; the behavior of INT8 on \emph{small} log Transformers
+with highly imbalanced, rare-anomaly labels is not well characterized, which
+motivates our study.
+
+\section{Methodology and Streaming Pipeline}
+
+\subsection{Pipeline Overview}
+Fig.~\ref{fig:pipeline} shows the end-to-end data flow. A raw log line enters the
+online parser, which emits a template identifier; identifiers are accumulated
+into fixed-length windows; each window is tokenized and scored by the quantized
+encoder; and a per-window anomaly decision is produced. The entire path runs as
+a streaming operator on a single CPU, so throughput and tail latency are
+first-class metrics. Algorithm~\ref{alg:stream} gives the per-line serving loop;
+it is $O(1)$ in work and memory per log line, independent of stream length.
+
+\begin{algorithm}[t]
+\caption{Streaming low-precision anomaly detection}
+\label{alg:stream}
+\begin{algorithmic}[1]
+\REQUIRE log stream $\{x_t\}$; window length $\ell$, stride $s$; quantized model
+$f_q$; threshold $\tau$
+\STATE initialize Drain3 tree $T$; ring buffer $B \gets \emptyset$; $c \gets 0$
+\FOR{each incoming line $x_t$}
+  \STATE $e_t \gets \textsc{Drain3-Parse}(T, x_t)$ \COMMENT{template id; updates $T$ online}
+  \STATE append $e_t$ to $B$; drop oldest if $|B| > \ell$; $c \gets c+1$
+  \IF{$|B| = \ell$ \AND $c \bmod s = 0$}
+    \STATE $z \gets f_q(\textsc{Tokenize}(B))$ \COMMENT{INT8/FP16 encoder forward}
+    \STATE $\hat{y} \gets [\,\sigma(z) \ge \tau\,]$
+    \STATE \textbf{emit} $(\,t,\ \hat{y}\,)$ \COMMENT{normal / anomaly}
+  \ENDIF
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=5.5mm and 4mm,
+  box/.style={draw, rounded corners, align=center, minimum height=7mm,
+              inner sep=2pt, font=\scriptsize, fill=blue!5},
+  qbox/.style={draw, rounded corners, align=center, minimum height=7mm,
+              inner sep=2pt, font=\scriptsize, fill=orange!12},
+  arr/.style={-{Latex[length=2mm]}, thick}]
+\node[box] (raw) {Raw log\\stream};
+\node[box, right=of raw] (drain) {Drain3\\online parse\\(fixed-depth tree)};
+\node[box, below=of drain] (win) {Sliding-window\\tokenizer\\($\ell{=}\WinLen$)};
+\node[qbox, left=of win] (enc) {Compact\\Transformer\\encoder};
+\node[box, below=of enc] (cls) {Anomaly\\classifier};
+\draw[arr] (raw) -- (drain);
+\draw[arr] (drain) -- (win);
+\draw[arr] (win) -- (enc);
+\draw[arr] (enc) -- (cls);
+\node[font=\scriptsize, right=1mm of cls, align=left] (out)
+  {normal /\\anomaly};
+\draw[arr] (cls) -- (out);
+\begin{scope}[on background layer]
+\node[draw, dashed, rounded corners, fit=(enc)(cls),
+      inner sep=3mm, label={[font=\scriptsize\itshape]below:FP32 / FP16-BF16 / INT8}] {};
+\end{scope}
+\end{tikzpicture}
+\caption{Streaming log anomaly-detection pipeline. Parsing and windowing are
+precision-agnostic; the dashed region (encoder + classifier) is evaluated at
+FP32, FP16/BF16 mixed precision, and INT8 PTQ.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Online Parsing and Windowing}
+Each incoming line $x_t$ is parsed by Drain3 into a template id
+$e_t \in \{1,\dots,V\}$, where $V$ is the number of discovered templates. Drain3
+maintains a fixed-depth tree keyed on token count and leading tokens, so lookup
+and update are $O(1)$ in tree depth and the parser never needs the full corpus in
+memory---essential for streaming. New templates extend $V$ online; we reserve an
+out-of-vocabulary id for robustness to drift.
+
+Template ids are grouped into windows. For HDFS we use session windows keyed by
+block id; for BGL and Thunderbird we use a sliding window of length $\ell$ with
+stride $s$ over the time-ordered stream. The $k$-th window is
+\begin{equation}
+w_k = (e_{(k-1)s+1}, e_{(k-1)s+2}, \dots, e_{(k-1)s+\ell}),
+\label{eq:window}
+\end{equation}
+with $\ell=\WinLen$ and $s=\WinStride$ in our experiments; a stride of
+$\WinStride$ avoids the heavily redundant, near-duplicate windows produced by a
+unit stride on multi-million-line corpora while preserving full coverage. Each
+window is the unit of classification and of latency measurement.
+
+\subsection{Compact Transformer Encoder}
+The classifier is a small Transformer encoder \cite{transformer}: a learned
+template embedding plus positional encoding, $\NumLayers$ encoder layers with
+model dimension $d_{\text{model}}=\ModelDim$, $\NumHeads$ attention heads, and a
+feed-forward dimension of $\FfnDim$. A window representation is pooled and passed
+to a linear head producing a binary normal/anomaly logit. The encoder core is
+about $0.33$\,M parameters; the template embedding scales with the discovered
+vocabulary, so the full model ranges from $\HdfsParam$\,M (HDFS, 39 templates) to
+$\TbirdParam$\,M (Thunderbird, 5362 templates). The model is deliberately small
+so that FP32 serving is already tractable on a CPU and quantization gains are
+measured on a realistic edge-scale model rather than an oversized one.
+
+\subsection{Quantization Strategy}
+We evaluate four precision regimes for the shaded region of
+Fig.~\ref{fig:pipeline}:
+\begin{itemize}
+  \item \textbf{FP32} --- full-precision baseline; defines reference accuracy and
+  the latency/memory ceiling.
+  \item \textbf{FP16/BF16 (AMP)} --- automatic mixed precision: matmul-heavy
+  operations run in half precision while reductions and normalization stay in
+  FP32 \cite{mixedprecision,bfloat16}, halving activation width with minimal
+  accuracy risk.
+  \item \textbf{INT8 (PTQ)} --- post-training quantization of weights and
+  activations to 8-bit integers \cite{quant_jacob}. We use dynamic PTQ for the
+  linear layers and static (calibrated) PTQ where activation ranges are stable,
+  exporting via ONNX Runtime \cite{onnxruntime} / PyTorch \cite{pytorch} integer
+  kernels. No retraining is performed, isolating the cost of quantization alone.
+  \item \textbf{INT8 (QAT)} --- quantization-aware training: the forward pass
+  simulates INT8 with fake-quantization nodes during fine-tuning so the weights
+  adapt to quantization error \cite{quant_jacob,quant_survey}. At serving time the
+  model uses the same integer kernels as PTQ---so size and latency match
+  INT8 PTQ---but recovers accuracy, particularly recall on rare anomaly classes.
+\end{itemize}
+All regimes share identical weights before quantization and the same parser,
+windowing, and decision threshold, so observed differences are attributable to
+numeric precision rather than modeling changes.
+
+\section{Experimental Setup}
+
+\subsection{Datasets}
+We use three labeled Loghub corpora \cite{loghub}. HDFS is collected from a
+Hadoop cluster and labeled at the block-session level; BGL and Thunderbird are
+Blue Gene/L and Thunderbird supercomputer logs with per-line alert labels.
+Table~\ref{tab:datasets} reports the statistics of our preprocessed split
+(lines processed, template count after Drain3, number of windows, and anomaly
+ratio). BGL is used in full; for HDFS and Thunderbird we take time-ordered
+prefixes, which is standard practice for these very large corpora.
+
+\begin{table}[t]
+\caption{Dataset Statistics (this preprocessing split)}
+\label{tab:datasets}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Dataset} & \textbf{Lines} & \textbf{Templates} & \textbf{Windows} & \textbf{Anomaly} \\
+\midrule
+HDFS        & 3.0\,M$^{\mathrm{a}}$ & \HdfsTpl  & \HdfsWin  & \HdfsAno\%  \\
+BGL         & 4.7\,M                & \BglTpl   & \BglWin   & \BglAno\%   \\
+Thunderbird & 2.0\,M$^{\mathrm{b}}$ & \TbirdTpl & \TbirdWin & \TbirdAno\% \\
+\bottomrule
+\multicolumn{5}{@{}l@{}}{\footnotesize $^{\mathrm{a}}$Time-ordered prefix of the 11.2\,M-line HDFS\_v1 corpus.}\\
+\multicolumn{5}{@{}l@{}}{\footnotesize $^{\mathrm{b}}$Time-ordered prefix of the 211\,M-line Thunderbird corpus.}\\
+\multicolumn{5}{@{}l@{}}{\footnotesize HDFS uses block-session windows; BGL/Thunderbird slide $\ell{=}50,s{=}25$.}
+\end{tabular}
+\end{table}
+
+\subsection{Hardware and Software}
+All inference runs on a commodity \textbf{Intel Core i7 x86-64 CPU with 16\,GB
+RAM}, with no GPU at serving time, to reflect an edge/on-node deployment. The
+software stack is PyTorch \cite{pytorch} for FP32 and AMP execution and ONNX
+Runtime \cite{onnxruntime} for INT8 integer kernels; Drain3 \cite{drain3}
+performs online parsing. Latency and throughput are measured single-process with
+a warm cache, excluding one-time model load.
+
+\subsection{Hyperparameters}
+The encoder uses $\NumLayers$ layers, $d_{\text{model}}=\ModelDim$,
+$\NumHeads$ heads, and FFN width $\FfnDim$; windows use $\ell=\WinLen$,
+$s=\WinStride$ \eqref{eq:window}. Training uses the FP32 configuration; AMP and
+INT8 are derived from the same trained weights. Full hyperparameters are released
+with the code for reproducibility.
+
+\subsection{Evaluation Metrics}
+We report \emph{accuracy}---binary F1, precision, and recall on the anomaly
+class (the operationally important, minority class)---and \emph{systems cost}:
+per-window p50 and p99 latency (ms), throughput (log lines/s), peak resident
+memory (MB), and on-disk model size (MB). Reporting p99 alongside p50 captures
+tail behavior, which governs real-time guarantees under bursty log traffic.
+
+\section{Results and Trade-off Analysis}
+
+\subsection{Accuracy versus Systems Cost}
+Table~\ref{tab:main} reports the full accuracy-systems matrix across the three
+datasets and four precision regimes, and Table~\ref{tab:footprint} reports the
+precision-wise model footprint. All red entries are placeholders to be replaced
+with measured values.
+
+\begin{table*}[t]
+\caption{Accuracy and Per-Window Systems Cost Across Datasets and Precisions}
+\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Precision} & \textbf{F1 (\%)} & \textbf{Prec. (\%)} & \textbf{Recall (\%)} &
+\textbf{p50 (ms)} & \textbf{p99 (ms)} & \textbf{Throughput (logs/s)} & \textbf{Peak RAM (MB)} \\
+\midrule
+\multirow{4}{*}{HDFS}
+ & FP32           & \HdfsFpF & \HdfsFpP & \HdfsFpR & \HdfsFpLo & \HdfsFpHi & \HdfsFpTp & \HdfsFpRam \\
+ & FP16/BF16 AMP  & \HdfsMxF & \HdfsMxP & \HdfsMxR & \HdfsMxLo & \HdfsMxHi & \HdfsMxTp & \HdfsMxRam \\
+ & INT8 PTQ       & \HdfsInF & \HdfsInP & \HdfsInR & \HdfsInLo & \HdfsInHi & \HdfsInTp & \HdfsInRam \\
+ & INT8 QAT       & \HdfsQtF & \HdfsQtP & \HdfsQtR & \HdfsQtLo & \HdfsQtHi & \HdfsQtTp & \HdfsQtRam \\
+\midrule
+\multirow{4}{*}{BGL}
+ & FP32           & \BglFpF & \BglFpP & \BglFpR & \BglFpLo & \BglFpHi & \BglFpTp & \BglFpRam \\
+ & FP16/BF16 AMP  & \BglMxF & \BglMxP & \BglMxR & \BglMxLo & \BglMxHi & \BglMxTp & \BglMxRam \\
+ & INT8 PTQ       & \BglInF & \BglInP & \BglInR & \BglInLo & \BglInHi & \BglInTp & \BglInRam \\
+ & INT8 QAT       & \BglQtF & \BglQtP & \BglQtR & \BglQtLo & \BglQtHi & \BglQtTp & \BglQtRam \\
+\midrule
+\multirow{4}{*}{Thunderbird}
+ & FP32           & \TbirdFpF & \TbirdFpP & \TbirdFpR & \TbirdFpLo & \TbirdFpHi & \TbirdFpTp & \TbirdFpRam \\
+ & FP16/BF16 AMP  & \TbirdMxF & \TbirdMxP & \TbirdMxR & \TbirdMxLo & \TbirdMxHi & \TbirdMxTp & \TbirdMxRam \\
+ & INT8 PTQ       & \TbirdInF & \TbirdInP & \TbirdInR & \TbirdInLo & \TbirdInHi & \TbirdInTp & \TbirdInRam \\
+ & INT8 QAT       & \TbirdQtF & \TbirdQtP & \TbirdQtR & \TbirdQtLo & \TbirdQtHi & \TbirdQtTp & \TbirdQtRam \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\caption{On-Disk Model Footprint (MB). FP16/BF16 matches FP32; QAT matches INT8.}
+\label{tab:footprint}
+\centering
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Templates} & \textbf{Params (M)} & \textbf{FP32} & \textbf{INT8} & \textbf{Reduction} \\
+\midrule
+HDFS        & \HdfsTpl  & \HdfsParam  & \HdfsSizeFp  & \HdfsSizeIn  & 2.6$\times$ \\
+BGL         & \BglTpl   & \BglParam   & \BglSizeFp   & \BglSizeIn   & 2.8$\times$ \\
+Thunderbird & \TbirdTpl & \TbirdParam & \TbirdSizeFp & \TbirdSizeIn & 3.3$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Accuracy--Footprint Trade-off}
+The headline result across Table~\ref{tab:main} is that \emph{accuracy is almost
+invariant to precision}. On every corpus, FP32, FP16/BF16, INT8 PTQ and INT8 QAT
+agree on F1 to within \HeadFoneDelta\,points; on HDFS the four are identical, and
+on Thunderbird INT8 and QAT marginally \emph{exceed} FP32. The trade-off therefore
+lives entirely in the systems metrics, which is where the precisions diverge
+sharply. Fig.~\ref{fig:pareto} plots F1 against on-disk model size: each corpus
+moves left (smaller) under INT8 with no vertical drop, so INT8/QAT dominate FP32
+on the accuracy--size plane. The model-size reduction is \HeadMemCut$\times$
+(Table~\ref{tab:footprint}) and grows with the template vocabulary, since the
+embedding---which dominates the footprint---shrinks most in absolute terms on the
+largest-vocabulary corpus (Thunderbird, 5362 templates, $4.38\to1.32$\,MB).
+
+Two systems findings cut against intuition. First, \textbf{FP16/BF16 is a net loss
+on CPU}: it is accuracy-identical to FP32 but its throughput collapses by about
+\HeadAmpSlow$\times$ (e.g.\ BGL $17{,}208\to4{,}867$ logs/s), because commodity CPUs
+lack efficient half-precision matmul kernels and autocast adds per-op overhead.
+Second, \textbf{INT8 buys footprint, not speed, at this scale}: its p50 latency is
+slightly \emph{higher} than FP32 (BGL $2.82\to3.45$\,ms) because the model is small
+enough that ONNX~Runtime session overhead outweighs the integer-kernel savings.
+Peak resident memory tells the same cautionary tale---the ONNX INT8 session uses
+more RSS than the PyTorch FP32 path (Table~\ref{tab:main}), whereas PyTorch
+dynamic INT8 stays close to FP32---so a smaller on-disk model does not guarantee a
+smaller runtime memory envelope.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=5.2cm,
+  xlabel={On-disk model size (MB)},
+  ylabel={Anomaly F1 (\%)},
+  xlabel style={font=\scriptsize}, ylabel style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  legend style={font=\scriptsize, at={(0.98,0.03)}, anchor=south east,
+                cells={anchor=west}, draw=none, fill=none},
+  grid=both, grid style={gray!20},
+  xmin=0, ymin=96, ymax=100, enlargelimits=0.10,
+  every axis plot/.append style={thick, mark size=2.4pt}]
+% each line joins INT8 (small) -> FP32 (large) for one corpus; up-and-left is better.
+% FP16/BF16 coincides with FP32 in size; QAT coincides with INT8.
+\addplot+[mark=*]         coordinates {(0.64,96.81) (1.65,96.81)};
+\addplot+[mark=square*]   coordinates {(0.76,98.71) (2.13,98.73)};
+\addplot+[mark=triangle*] coordinates {(1.32,98.99) (4.38,98.91)};
+\legend{HDFS, BGL, Thunderbird}
+\end{axis}
+\end{tikzpicture}
+\caption{Accuracy vs.\ on-disk model size. For each corpus the left marker is
+INT8 (and QAT) and the right marker is FP32 (and FP16/BF16); moving left shrinks
+the model \HeadMemCut$\times$ with no loss in F1, so INT8 dominates FP32 on this
+plane. The size gap widens with template vocabulary (Thunderbird, top).}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{Role of QAT and the Rare-Anomaly Regime}
+A central hypothesis for INT8 is that quantization error near the decision
+boundary hurts recall on rare anomaly classes. On these corpora---anomaly rates of
+\HdfsAno\%, \BglAno\% and \TbirdAno\%---we do \emph{not} observe that degradation:
+INT8 PTQ holds recall equal to FP32 on HDFS and BGL and slightly improves it on
+Thunderbird. The quantization-aware variant goes one step further, lifting recall
+to the best of any precision on both BGL ($99.30\to99.72$) and Thunderbird
+($99.49\to99.83$) at the identical INT8 footprint, confirming that where PTQ ever
+does cost recall, QAT recovers it for the price of one fine-tuning pass. HDFS,
+with only \HdfsTpl\ templates, is so separable that every precision is
+indistinguishable, so its contribution is the clean ``shrink-for-free'' case
+rather than a recovery story. We still recommend reporting anomaly-class recall
+explicitly---not F1 alone---when selecting an INT8 operating point, since it is the
+metric QAT most visibly protects.
+
+\section{Conclusion and Future Work}
+We characterized the accuracy-versus-systems trade-off of a compact streaming
+log Transformer under FP32, FP16/BF16 mixed precision, INT8 PTQ and INT8 QAT on
+HDFS, BGL, and Thunderbird, running entirely on a commodity x86-64 CPU. Three
+findings yield a concrete guideline for edge performance engineers. First,
+quantization is effectively accuracy-free here: INT8 changes F1 by under
+\HeadFoneDelta\,points and QAT improves anomaly recall, so engineers should treat
+INT8 as the default serving precision and reserve QAT for corpora where recall is
+critical. Second, FP16/BF16 mixed precision should be \emph{avoided} on a CPU
+target: it matches FP32 accuracy but cuts throughput roughly \HeadAmpSlow$\times$.
+Third, INT8's benefit at this model scale is footprint (\HeadMemCut$\times$
+smaller, growing with template vocabulary), not latency---so engineers sizing an
+edge deployment should optimize for memory and storage, and validate runtime RSS
+separately, since the ONNX INT8 session can exceed the FP32 path's peak memory.
+Future work includes INT4 and hardware-specific kernels (e.g., TensorRT on edge
+GPUs), where integer throughput gains should finally materialize, and extending
+the pipeline to multi-node, drift-aware deployment.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "0. Make synthetic data", "type": "debugpy", "request": "launch",
+     "module": "src.make_synthetic", "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+    {"name": "1. Parse (hdfs)", "type": "debugpy", "request": "launch",
+     "module": "src.parse", "args": ["--dataset", "hdfs"],
+     "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+    {"name": "2. Windows (hdfs)", "type": "debugpy", "request": "launch",
+     "module": "src.windows", "args": ["--dataset", "hdfs"],
+     "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+    {"name": "3. Train FP32 (hdfs)", "type": "debugpy", "request": "launch",
+     "module": "src.train", "args": ["--dataset", "hdfs", "--precision", "fp32"],
+     "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+    {"name": "4. PTQ INT8 (hdfs)", "type": "debugpy", "request": "launch",
+     "module": "src.quantize_ptq", "args": ["--dataset", "hdfs"],
+     "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+    {"name": "5. Train QAT (hdfs)", "type": "debugpy", "request": "launch",
+     "module": "src.train", "args": ["--dataset", "hdfs", "--precision", "qat", "--epochs", "3"],
+     "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+    {"name": "6. Evaluate ALL (hdfs)", "type": "debugpy", "request": "launch",
+     "module": "src.evaluate", "args": ["--dataset", "hdfs", "--precision", "all"],
+     "cwd": "${workspaceFolder}", "console": "integratedTerminal"}
+  ]
+}

@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Large data and trained models (regenerate via the pipeline / notebooks)
+data/raw/*
+data/proc/*
+models/
+!data/raw/.gitkeep
+!data/proc/.gitkeep
+
+# LaTeX build artifacts (keep main.pdf and main.tex)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+
+# NOTE: results/results.csv and paper/main.pdf ARE tracked on purpose.
